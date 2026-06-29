@@ -233,7 +233,7 @@ const App = {
                 <div class="fiori-tile" data-target="financials">
                     <div class="fiori-tile-header">Financials (FI)</div>
                     <div class="fiori-tile-title">Cash & Bank Account</div>
-                    <div class="fiori-tile-kpi">$${this.formatNumber(stats.cash_balance)}</div>
+                    <div class="fiori-tile-kpi">Rp ${this.formatNumber(stats.cash_balance)}</div>
                     <div class="fiori-tile-footer">Liquid capital balance</div>
                 </div>
             </div>
@@ -272,7 +272,7 @@ const App = {
                                             <td><span style="font-family:monospace; font-weight:600; color:var(--sap-primary);">${j.doc_number}</span></td>
                                             <td>${j.posting_date}</td>
                                             <td>${j.description}</td>
-                                            <td style="text-align: right; font-weight: 600;">$${this.formatNumber(j.amount)}</td>
+                                            <td style="text-align: right; font-weight: 600;">Rp ${this.formatNumber(j.amount)}</td>
                                         </tr>
                                     `).join('') || '<tr><td colspan="4" style="text-align:center; color:var(--sap-text-muted);">No entries yet</td></tr>'}
                                 </tbody>
@@ -317,7 +317,7 @@ const App = {
                 <!-- Bar -->
                 <rect x="${x}" y="${y}" width="${colWidth}" height="${colHeight}" fill="${item.color}" rx="6" />
                 <!-- Value label -->
-                <text x="${x + colWidth/2}" y="${y - 8}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--sap-text)">$${this.formatNumber(item.val)}</text>
+                <text x="${x + colWidth/2}" y="${y - 8}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--sap-text)">Rp ${this.formatNumber(item.val)}</text>
                 <!-- Axis label -->
                 <text x="${x + colWidth/2}" y="${height - 10}" text-anchor="middle" font-size="11" font-weight="500" fill="var(--sap-text-muted)">${item.label}</text>
             `;
@@ -361,7 +361,7 @@ const App = {
                                     <th>Name</th>
                                     <th>Description</th>
                                     <th>Unit</th>
-                                    <th style="text-align: right;">Standard Cost</th>
+                                    <th style="text-align: right;">Standard Cost (Rp)</th>
                                     <th style="text-align: right;">Stock Balance</th>
                                     <th style="text-align: right;">Stock Value</th>
                                 </tr>
@@ -373,9 +373,9 @@ const App = {
                                         <td style="font-weight: 500;">${m.name}</td>
                                         <td>${m.description}</td>
                                         <td>${m.unit}</td>
-                                        <td style="text-align: right;">$${this.formatNumber(m.standard_cost)}</td>
+                                        <td style="text-align: right;">Rp ${this.formatNumber(m.standard_cost)}</td>
                                         <td style="text-align: right; font-weight: 600; color: ${m.stock_qty <= 10 ? 'var(--sap-error)' : 'inherit'}">${m.stock_qty}</td>
-                                        <td style="text-align: right; font-weight: 600;">$${this.formatNumber(m.stock_qty * m.standard_cost)}</td>
+                                        <td style="text-align: right; font-weight: 600;">Rp ${this.formatNumber(m.stock_qty * m.standard_cost)}</td>
                                     </tr>
                                 `).join('') || '<tr><td colspan="7" style="text-align:center; color:var(--sap-text-muted);">No materials found.</td></tr>'}
                             </tbody>
@@ -547,7 +547,7 @@ const App = {
                                             <tr>
                                                 <th>Material</th>
                                                 <th>Qty</th>
-                                                <th style="text-align: right;">Unit Price</th>
+                                                <th style="text-align: right;">Unit Price (Rp)</th>
                                                 <th style="text-align: right;">Item Subtotal</th>
                                             </tr>
                                         </thead>
@@ -556,13 +556,13 @@ const App = {
                                                 <tr>
                                                     <td><span style="font-family:monospace; font-weight:600; color:var(--sap-primary);">${item.material_code}</span> - ${item.material_name}</td>
                                                     <td>${item.qty}</td>
-                                                    <td style="text-align: right;">$${this.formatNumber(item.unit_price)}</td>
-                                                    <td style="text-align: right; font-weight:600;">$${this.formatNumber(item.qty * item.unit_price)}</td>
+                                                    <td style="text-align: right;">Rp ${this.formatNumber(item.unit_price)}</td>
+                                                    <td style="text-align: right; font-weight:600;">Rp ${this.formatNumber(item.qty * item.unit_price)}</td>
                                                 </tr>
                                             `).join('')}
                                             <tr style="background-color:var(--sap-active); font-weight:700;">
                                                 <td colspan="3" style="text-align:right; border-top:1px solid var(--sap-border);">Total PO Value:</td>
-                                                <td style="text-align:right; border-top:1px solid var(--sap-border);">$${this.formatNumber(po.total_amount)}</td>
+                                                <td style="text-align:right; border-top:1px solid var(--sap-border);">Rp ${this.formatNumber(po.total_amount)}</td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -681,7 +681,7 @@ const App = {
                                             <tr>
                                                 <th>Material</th>
                                                 <th>Qty</th>
-                                                <th style="text-align: right;">Unit Price</th>
+                                                <th style="text-align: right;">Unit Price (Rp)</th>
                                                 <th style="text-align: right;">Subtotal</th>
                                             </tr>
                                         </thead>
@@ -690,13 +690,13 @@ const App = {
                                                 <tr>
                                                     <td><span style="font-family:monospace; font-weight:600; color:var(--sap-primary);">${item.material_code}</span> - ${item.material_name}</td>
                                                     <td>${item.qty}</td>
-                                                    <td style="text-align: right;">$${this.formatNumber(item.unit_price)}</td>
-                                                    <td style="text-align: right; font-weight:600;">$${this.formatNumber(item.qty * item.unit_price)}</td>
+                                                    <td style="text-align: right;">Rp ${this.formatNumber(item.unit_price)}</td>
+                                                    <td style="text-align: right; font-weight:600;">Rp ${this.formatNumber(item.qty * item.unit_price)}</td>
                                                 </tr>
                                             `).join('')}
                                             <tr style="background-color:var(--sap-active); font-weight:700;">
                                                 <td colspan="3" style="text-align:right; border-top:1px solid var(--sap-border);">Invoice Amount:</td>
-                                                <td style="text-align:right; border-top:1px solid var(--sap-border);">$${this.formatNumber(so.total_amount)}</td>
+                                                <td style="text-align:right; border-top:1px solid var(--sap-border);">Rp ${this.formatNumber(so.total_amount)}</td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -773,12 +773,12 @@ const App = {
                                 ${financials.balance_sheet.assets.map(acc => `
                                     <div class="financial-statement-row">
                                         <span><span style="color:var(--sap-text-muted); font-family:monospace; margin-right:8px;">${acc.code}</span> ${acc.name}</span>
-                                        <span style="font-weight:600;">$${this.formatNumber(acc.balance)}</span>
+                                        <span style="font-weight:600;">Rp ${this.formatNumber(acc.balance)}</span>
                                     </div>
                                 `).join('')}
                                 <div class="financial-statement-total">
                                     <span>Total Assets</span>
-                                    <span>$${this.formatNumber(financials.balance_sheet.total_assets)}</span>
+                                    <span>Rp ${this.formatNumber(financials.balance_sheet.total_assets)}</span>
                                 </div>
                             </div>
 
@@ -789,12 +789,12 @@ const App = {
                                     ${financials.balance_sheet.liabilities.map(acc => `
                                         <div class="financial-statement-row">
                                             <span><span style="color:var(--sap-text-muted); font-family:monospace; margin-right:8px;">${acc.code}</span> ${acc.name}</span>
-                                            <span style="font-weight:600;">$${this.formatNumber(acc.balance)}</span>
+                                            <span style="font-weight:600;">Rp ${this.formatNumber(acc.balance)}</span>
                                         </div>
                                     `).join('') || '<div class="financial-statement-row" style="color:var(--sap-text-muted);">No Liabilities</div>'}
                                     <div class="financial-statement-total">
                                         <span>Total Liabilities</span>
-                                        <span>$${this.formatNumber(financials.balance_sheet.total_liabilities)}</span>
+                                        <span>Rp ${this.formatNumber(financials.balance_sheet.total_liabilities)}</span>
                                     </div>
                                 </div>
 
@@ -803,18 +803,18 @@ const App = {
                                     ${financials.balance_sheet.equity.map(acc => `
                                         <div class="financial-statement-row">
                                             <span><span style="color:var(--sap-text-muted); font-family:monospace; margin-right:8px;">${acc.code}</span> ${acc.name}</span>
-                                            <span style="font-weight:600; color: ${acc.balance < 0 ? 'var(--sap-error)' : 'inherit'}">$${this.formatNumber(acc.balance)}</span>
+                                            <span style="font-weight:600; color: ${acc.balance < 0 ? 'var(--sap-error)' : 'inherit'}">Rp ${this.formatNumber(acc.balance)}</span>
                                         </div>
                                     `).join('')}
                                     <div class="financial-statement-total">
                                         <span>Total Equity</span>
-                                        <span>$${this.formatNumber(financials.balance_sheet.total_equity)}</span>
+                                        <span>Rp ${this.formatNumber(financials.balance_sheet.total_equity)}</span>
                                     </div>
                                 </div>
                                 
-                                <div class="financial-statement-total" style="background-color: var(--sap-border); font-size:13px; font-weight:700;">
+                                <div class="financial-statement-total" style="background-color: var(--sap-active); border-top:2px solid var(--sap-primary); font-size:14px; font-weight:700;">
                                     <span>Total Liabilities & Equity</span>
-                                    <span>$${this.formatNumber(financials.balance_sheet.total_liabilities + financials.balance_sheet.total_equity)}</span>
+                                    <span>Rp ${this.formatNumber(financials.balance_sheet.total_liabilities + financials.balance_sheet.total_equity)}</span>
                                 </div>
                             </div>
                         </div>
@@ -833,13 +833,13 @@ const App = {
                                 ${financials.p_and_l.revenues.map(acc => `
                                     <div class="financial-statement-row" style="padding-left:32px;">
                                         <span>${acc.name}</span>
-                                        <span>$${this.formatNumber(acc.balance)}</span>
+                                        <span>Rp ${this.formatNumber(acc.balance)}</span>
                                     </div>
                                 `).join('') || '<div class="financial-statement-row" style="padding-left:32px; color:var(--sap-text-muted);">No sales record</div>'}
                                 
                                 <div class="financial-statement-row" style="font-weight:600; border-top:1px solid var(--sap-border);">
                                     <span>Total Revenues (Gross)</span>
-                                    <span style="color:var(--sap-success);">$${this.formatNumber(financials.p_and_l.total_revenue)}</span>
+                                    <span style="color:var(--sap-success);">Rp ${this.formatNumber(financials.p_and_l.total_revenue)}</span>
                                 </div>
 
                                 <div class="financial-statement-row" style="font-weight:600; background-color:rgba(0,0,0,0.01); margin-top:10px;">
@@ -849,18 +849,18 @@ const App = {
                                 ${financials.p_and_l.expenses.map(acc => `
                                     <div class="financial-statement-row" style="padding-left:32px;">
                                         <span>${acc.name}</span>
-                                        <span>$${this.formatNumber(acc.balance)}</span>
+                                        <span>Rp ${this.formatNumber(acc.balance)}</span>
                                     </div>
                                 `).join('') || '<div class="financial-statement-row" style="padding-left:32px; color:var(--sap-text-muted);">No expenses recorded</div>'}
                                 
                                 <div class="financial-statement-row" style="font-weight:600; border-top:1px solid var(--sap-border);">
                                     <span>Total Operating Costs</span>
-                                    <span style="color:var(--sap-error);">$${this.formatNumber(financials.p_and_l.total_expense)}</span>
+                                    <span style="color:var(--sap-error);">Rp ${this.formatNumber(financials.p_and_l.total_expense)}</span>
                                 </div>
 
                                 <div class="financial-statement-total" style="margin-top:20px; font-size:16px;">
                                     <span>Net Operational Profit / Loss</span>
-                                    <span style="color: ${financials.p_and_l.net_income >= 0 ? 'var(--sap-success)' : 'var(--sap-error)'};">$${this.formatNumber(financials.p_and_l.net_income)}</span>
+                                    <span style="color: ${financials.p_and_l.net_income >= 0 ? 'var(--sap-success)' : 'var(--sap-error)'};">Rp ${this.formatNumber(financials.p_and_l.net_income)}</span>
                                 </div>
                             </div>
                         </div>
@@ -895,7 +895,7 @@ const App = {
                                             <td>${j.description}</td>
                                             <td><span style="font-family:monospace; font-weight:600;">${j.debit_acc}</span></td>
                                             <td><span style="font-family:monospace; font-weight:600;">${j.credit_acc}</span></td>
-                                            <td style="text-align: right; font-weight: 600;">$${this.formatNumber(j.amount)}</td>
+                                            <td style="text-align: right; font-weight: 600;">Rp ${this.formatNumber(j.amount)}</td>
                                         </tr>
                                     `).join('') || '<tr><td colspan="7" style="text-align:center; color:var(--sap-text-muted);">No ledger logs.</td></tr>'}
                                 </tbody>
@@ -923,9 +923,9 @@ const App = {
                                             <td><span style="font-family:monospace; font-weight:700;">${acc.code}</span></td>
                                             <td style="font-weight: 500;">${acc.name}</td>
                                             <td>${acc.type}</td>
-                                            <td style="text-align: right; color:var(--sap-text-muted);">$${this.formatNumber(acc.total_debit)}</td>
-                                            <td style="text-align: right; color:var(--sap-text-muted);">$${this.formatNumber(acc.total_credit)}</td>
-                                            <td style="text-align: right; font-weight: 600; color: ${acc.balance < 0 ? 'var(--sap-error)' : 'inherit'}">$${this.formatNumber(acc.balance)}</td>
+                                            <td style="text-align: right; color:var(--sap-text-muted);">Rp ${this.formatNumber(acc.total_debit)}</td>
+                                            <td style="text-align: right; color:var(--sap-text-muted);">Rp ${this.formatNumber(acc.total_credit)}</td>
+                                            <td style="text-align: right; font-weight: 600; color: ${acc.balance < 0 ? 'var(--sap-error)' : 'inherit'}">Rp ${this.formatNumber(acc.balance)}</td>
                                         </tr>
                                     `).join('')}
                                 </tbody>
@@ -1043,8 +1043,8 @@ const App = {
                         </select>
                     </div>
                     <div class="fiori-form-group">
-                        <label class="fiori-label">Standard Cost ($)</label>
-                        <input type="number" step="0.01" name="standard_cost" class="fiori-input" placeholder="0.00" required>
+                        <label class="fiori-label">Standard Cost (Rp)</label>
+                        <input type="number" step="1" name="standard_cost" class="fiori-input" placeholder="0" required>
                     </div>
                 </div>
                 <div class="fiori-form-group">
@@ -1219,7 +1219,7 @@ const App = {
                     <tr>
                         <th>Material</th>
                         <th style="width:80px;">Qty</th>
-                        <th style="width:120px;">Unit Cost ($)</th>
+                        <th style="width:120px;">Unit Cost (Rp)</th>
                         <th style="width:100px; text-align:right;">Subtotal</th>
                         <th style="width:40px;"></th>
                     </tr>
@@ -1309,8 +1309,8 @@ const App = {
                 </select>
             </td>
             <td><input type="number" class="fiori-input po-qty-input" value="1" min="0.1" step="any" style="padding:6px; font-size:12px;"></td>
-            <td><input type="number" class="fiori-input po-price-input" value="0.00" min="0" step="any" style="padding:6px; font-size:12px;"></td>
-            <td style="text-align:right; font-weight:600; font-size:12px;" class="row-subtotal">$0.00</td>
+            <td><input type="number" class="fiori-input po-price-input" value="0" min="0" step="1" style="padding:6px; font-size:12px;"></td>
+            <td style="text-align:right; font-weight:600; font-size:12px;" class="row-subtotal">Rp 0</td>
             <td><button class="fiori-modal-close remove-row-btn" style="color:var(--sap-error); font-size:16px;">&times;</button></td>
         `;
 
@@ -1326,14 +1326,14 @@ const App = {
         const updateRowSubtotal = () => {
             const qty = parseFloat(qtyInput.value) || 0;
             const price = parseFloat(priceInput.value) || 0;
-            subtotalTd.innerText = '$' + this.formatNumber(qty * price);
+            subtotalTd.innerText = 'Rp ' + this.formatNumber(qty * price);
         };
 
         matSelect.addEventListener('change', () => {
             const selectedOpt = matSelect.options[matSelect.selectedIndex];
             if (selectedOpt && selectedOpt.value) {
                 const stdCost = parseFloat(selectedOpt.getAttribute('data-cost')) || 0;
-                priceInput.value = stdCost.toFixed(2);
+                priceInput.value = Math.round(stdCost);
                 updateRowSubtotal();
             }
         });
@@ -1364,7 +1364,7 @@ const App = {
                         <th>Material</th>
                         <th style="width:120px;">Stock Check</th>
                         <th style="width:70px;">Qty</th>
-                        <th style="width:110px;">Unit Price ($)</th>
+                        <th style="width:110px;">Unit Price (Rp)</th>
                         <th style="width:90px; text-align:right;">Subtotal</th>
                         <th style="width:40px;"></th>
                     </tr>
@@ -1468,8 +1468,8 @@ const App = {
                 <span class="stock-indicator" style="font-size:11px; font-weight:600; color:var(--sap-text-muted);">Stock: 0</span>
             </td>
             <td><input type="number" class="fiori-input so-qty-input" value="1" min="0.1" step="any" style="padding:6px; font-size:12px;"></td>
-            <td><input type="number" class="fiori-input so-price-input" value="0.00" min="0" step="any" style="padding:6px; font-size:12px;"></td>
-            <td style="text-align:right; font-weight:600; font-size:12px;" class="row-subtotal">$0.00</td>
+            <td><input type="number" class="fiori-input so-price-input" value="0" min="0" step="1" style="padding:6px; font-size:12px;"></td>
+            <td style="text-align:right; font-weight:600; font-size:12px;" class="row-subtotal">Rp 0</td>
             <td><button class="fiori-modal-close remove-row-btn" style="color:var(--sap-error); font-size:16px;">&times;</button></td>
         `;
 
@@ -1485,7 +1485,7 @@ const App = {
         const updateRowSubtotal = () => {
             const qty = parseFloat(qtyInput.value) || 0;
             const price = parseFloat(priceInput.value) || 0;
-            subtotalTd.innerText = '$' + this.formatNumber(qty * price);
+            subtotalTd.innerText = 'Rp ' + this.formatNumber(qty * price);
 
             // Stock Check highlighting
             const selectedOpt = matSelect.options[matSelect.selectedIndex];
@@ -1546,8 +1546,8 @@ const App = {
                     </select>
                 </div>
                 <div class="fiori-form-group">
-                    <label class="fiori-label">Posting Amount ($)</label>
-                    <input type="number" step="0.01" min="0.01" name="amount" class="fiori-input" placeholder="0.00" required>
+                    <label class="fiori-label">Posting Amount (Rp)</label>
+                    <input type="number" step="1" min="1" name="amount" class="fiori-input" placeholder="0" required>
                 </div>
                 <div class="fiori-form-group">
                     <label class="fiori-label">Journal Narration / Description</label>
@@ -1623,9 +1623,9 @@ const App = {
     },
 
     formatNumber(num) {
-        return parseFloat(num).toLocaleString('en-US', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
+        return parseFloat(num).toLocaleString('id-ID', {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0
         });
     }
 };

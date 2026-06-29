@@ -371,7 +371,7 @@ switch ($action) {
             $balances = get_gl_balances($db);
             $cash = $balances[100000]['balance'] ?? 0.00;
             if ($cash < $po['total_amount']) {
-                json_error("Insufficient cash in Bank/Cash Account to pay this supplier. Cash: $" . number_format($cash, 2) . ", PO Amount: $" . number_format($po['total_amount'], 2));
+                json_error("Insufficient cash in Bank/Cash Account to pay this supplier. Cash: Rp " . number_format($cash, 0, ',', '.') . ", PO Amount: Rp " . number_format($po['total_amount'], 0, ',', '.'));
             }
             
             // Accounting: Debit Accounts Payable (210000), Credit Bank/Cash (100000)

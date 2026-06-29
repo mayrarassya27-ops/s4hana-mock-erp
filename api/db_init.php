@@ -24,10 +24,10 @@ function seed_database($db) {
 
     // 2. Seed Materials Master
     $materials = [
-        ['MAT-100', 'Raw Steel Bar', 'Structural steel bar (length: 6m)', 'PC', 150, 15.00],
-        ['MAT-200', 'Premium Gear Box', 'High torque industrial gearbox', 'PC', 40, 45.00],
-        ['MAT-300', 'Aluminum Sheet', 'Al-6061 Grade sheet 4x8 ft', 'PC', 80, 25.00],
-        ['MAT-400', 'Copper Winding Wire', 'Enameled copper wire for coils', 'KG', 200, 12.50]
+        ['MAT-100', 'Raw Steel Bar', 'Structural steel bar (length: 6m)', 'PC', 150, 150000],
+        ['MAT-200', 'Premium Gear Box', 'High torque industrial gearbox', 'PC', 40, 450000],
+        ['MAT-300', 'Aluminum Sheet', 'Al-6061 Grade sheet 4x8 ft', 'PC', 80, 250000],
+        ['MAT-400', 'Copper Winding Wire', 'Enameled copper wire for coils', 'KG', 200, 125000]
     ];
 
     // Check if empty
@@ -40,17 +40,17 @@ function seed_database($db) {
         
         // Let's seed initial accounting entries for the opening stock of materials
         // Total value:
-        // MAT-100: 150 * $15.00 = $2,250
-        // MAT-200: 40 * $45.00 = $1,800
-        // MAT-300: 80 * $25.00 = $2,000
-        // MAT-400: 200 * $12.50 = $2,500
-        // Total Inventory Asset = $8,550
+        // MAT-100: 150 * Rp 150.000 = Rp 22.500.000
+        // MAT-200: 40 * Rp 450.000 = Rp 18.000.000
+        // MAT-300: 80 * Rp 250.000 = Rp 20.000.000
+        // MAT-400: 200 * Rp 125.000 = Rp 25.000.000
+        // Total Inventory Asset = Rp 85.500.000
         // Let's offset this with Equity / Retained Earnings
-        $total_inventory_val = 8550.00;
+        $total_inventory_val = 85500000;
         
         $db->exec("INSERT INTO journal_entries (doc_number, doc_type, posting_date, description, debit_acc, credit_acc, amount) VALUES 
             ('JV-100000', 'FI', '" . date('Y-m-d') . "', 'Initial stock balance upload', 140000, 300000, $total_inventory_val),
-            ('JV-100000', 'FI', '" . date('Y-m-d') . "', 'Initial capital cash upload', 100000, 300000, 50000.00)
+            ('JV-100000', 'FI', '" . date('Y-m-d') . "', 'Initial capital cash upload', 100000, 300000, 500000000)
         ");
     }
 
